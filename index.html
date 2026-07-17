@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Cosas Que Amo De Ti</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #e5e5e5; display: flex; justify-content: center; min-height: 100vh; font-family: 'Comic Sans MS', cursive; padding: 20px; }
+
+        .notebook {
+            background-color: #FFF9F4; 
+            width: 100%; max-width: 850px; position: relative;
+            box-shadow: 10px 15px 30px rgba(0,0,0,0.2);
+            border-radius: 5px 15px 15px 5px;
+            padding: 40px 40px 60px 80px;
+            /* Ajustado para coincidir con la nueva cantidad de agujeros */
+            min-height: 220vh; height: auto;
+            background-image: repeating-linear-gradient(transparent, transparent 39px, rgba(255, 192, 203, 0.6) 40px);
+            background-attachment: local;
+        }
+
+        .title-container { text-align: center; margin: 30px auto; position: relative; z-index: 50; width: 100%; font-family: 'Arial Black', sans-serif; }
+        .title-top { font-size: 2.2em; font-weight: 900; color: #000; text-transform: uppercase; letter-spacing: -1px; }
+        .title-hate { color: #888; text-decoration: line-through 4px solid #000; font-size: 1.1em; }
+        .title-love { display: block; font-size: 6em; color: #FF3E96; font-weight: 900; line-height: 0.9; margin: 5px 0; }
+        .title-bottom { font-size: 2em; color: #000; display: inline-block; position: relative; }
+        .pink-underline { display: block; width: 100px; height: 4px; background-color: #FF3E96; margin: 5px auto; border-radius: 2px; }
+
+        .spiral-container { position: absolute; left: 0; top: 0; bottom: 0; width: 40px; background: linear-gradient(to right, #ccc, #fff 50%, #ccc); z-index: 20; }
+        .spiral-hole { width: 20px; height: 20px; background-color: #e5e5e5; border-radius: 50%; margin: 18px auto; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.4); }
+        .top-section { display: flex; justify-content: space-between; margin-bottom: 40px; }
+        .bottom-section { display: flex; justify-content: flex-end; margin-top: 50px; }
+        .polaroid { background: white; padding: 10px 10px 35px 10px; width: 170px; box-shadow: 3px 5px 15px rgba(0,0,0,0.2); }
+        .love-list { list-style: none; margin: 30px 0; font-size: 1.5em; }
+        .love-list li { margin-bottom: 22px; border-bottom: 2px solid rgba(255, 192, 203, 0.6); }
+        .num { font-weight: bold; color: #FF3E96; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <div class="notebook">
+        <div class="spiral-container" id="spiral"></div>
+        
+        <div class="top-section">
+            <div class="polaroid" style="transform: rotate(-7deg);"><img id="img1" src="" style="width:100%"></div>
+            <div class="polaroid" style="transform: rotate(5deg);"><img id="img2" src="" style="width:100%"></div>
+        </div>
+
+        <div class="title-container">
+            <div class="title-top">10 cosas que <span class="title-hate">odio</span></div>
+            <div class="title-love">AMO</div>
+            <div class="title-bottom">
+                de ti
+                <div class="pink-underline"></div>
+            </div>
+        </div>
+
+        <ul class="love-list">
+            <li><span class="num">1 </span> Tu forma de ser</li>
+            <li><span class="num">2 </span> Cómo me vuelves loco </li>
+            <li><span class="num">3 </span> Lo inteligente qe eres</li>
+            <li><span class="num">4 </span> Lo divertida qe eres</li>
+            <li><span class="num">5 </span> Lo hermosa qe eres</li>
+            <li><span class="num">6 </span> Tu amor pro oshi</li>
+            <li><span class="num">7 </span> Que seas mi vida </li>
+            <li><span class="num">8 </span> Cómo aceptas como soy</li>
+            <li><span class="num">9 </span> La forma en que me cuidas</li>
+            <li><span class="num">10 </span> Simplemente... que seas tú</li>
+        </ul>
+
+        <div class="bottom-section">
+            <div class="polaroid" style="transform: rotate(-4deg);"><img id="img3" src="" style="width:100%"></div>
+        </div>
+    </div>
+
+    <script>
+        const CONFIG = {
+            imgIzq: "https://files.catbox.moe/63wqxp.webp",
+            imgSupDer: "https://files.catbox.moe/izwgen.jpg",
+            imgInfDer: "https://files.catbox.moe/y0uqcr.jpg"
+        };
+        document.getElementById('img1').src = CONFIG.imgIzq;
+        document.getElementById('img2').src = CONFIG.imgSupDer;
+        document.getElementById('img3').src = CONFIG.imgInfDer;
+
+        const spiralContainer = document.getElementById('spiral');
+        // Aumentado a 41 agujeros para coordinar con el nuevo largo
+        for(let i=0; i < 41; i++) {
+            const hole = document.createElement('div');
+            hole.className = 'spiral-hole';
+            spiralContainer.appendChild(hole);
+        }
+    </script>
+</body>
+</html>
